@@ -1,107 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Valentine Letter</title>
-<style>
-    body {
-        margin: 0;
-        height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: #fff5f5;
-        font-family: 'Courier New', monospace;
-        overflow: hidden;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Valentine Letter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    .window {
-        background: #ffd6d6;
-        border: 6px solid #ff9e9e;
-        padding: 30px;
-        text-align: center;
-        position: relative;
-        box-shadow: 0 0 0 6px #ffb3b3 inset;
-    }
-
-    h1 {
-        font-size: 22px;
-        margin-bottom: 20px;
-        color: #b30059;
-    }
-
-    .heart {
-        font-size: 60px;
-        margin-bottom: 15px;
-        animation: pulse 1s infinite;
-    }
-
-    @keyframes pulse {
-        0% { transform: scale(1); }
-        50% { transform: scale(1.1); }
-        100% { transform: scale(1); }
-    }
-
-    .buttons {
-        margin-top: 20px;
-        position: relative;
-    }
-
-    button {
-        padding: 10px 20px;
-        margin: 0 10px;
-        border: 3px solid #ff6f91;
-        background: #fff;
-        cursor: pointer;
-        font-weight: bold;
-        font-family: inherit;
-        transition: 0.2s;
-    }
-
-    button:hover {
-        background: #ffe0e9;
-    }
-
-    #noBtn {
-        position: absolute;
-    }
-
-    .yes-message {
-        font-size: 24px;
-        color: #ff0066;
-        margin-top: 15px;
-        display: none;
-    }
-</style>
-</head>
-<body>
-
-<div class="window">
-    <h1>Will you be my Valentine?</h1>
-    <div class="heart">🐱❤️</div>
-
-    <div class="buttons">
-        <button onclick="sayYes()">YES</button>
-        <button id="noBtn" onmouseover="moveNo()">NO</button>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Aldrich&family=Pixelify+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- Envelope Screen -->
+    <div id="envelope-container">
+      <img src="envelope.png" alt="Envelope" id="envelope" />
+      <p>♡ Letter for You ♡</p>
     </div>
 
-    <div class="yes-message" id="yesMsg">
-        YAYYYY 💕
+    <!-- Letter Screen -->
+    <div id="letter-container">
+      <div class="letter-window">
+        <h1 id="letter-title">Will you be my Valentine?</h1>
+
+        <img src="cat_heart.gif" class="cat" id="letter-cat" />
+
+        <div class="buttons" id="letter-buttons">
+          <img src="yes.png" class="btn yes-btn" alt="Yes" />
+
+          <div class="no-wrapper">
+            <img src="no.png" class="btn no-btn" alt="No" />
+          </div>
+        </div>
+
+        <p id="final-text" class="final-text" style="display: none">
+          <strong>Valentine Date:</strong> Meow Restaurant at 7pm. Dress fancy!
+        </p>
+      </div>
     </div>
-</div>
-
-<script>
-function moveNo() {
-    const btn = document.getElementById("noBtn");
-    const x = Math.random() * 200 - 100;
-    const y = Math.random() * 200 - 100;
-    btn.style.transform = `translate(${x}px, ${y}px)`;
-}
-
-function sayYes() {
-    document.getElementById("yesMsg").style.display = "block";
-}
-</script>
-
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
